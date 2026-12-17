@@ -1,0 +1,10 @@
+{
+  "description": "Turn Claude or any AI into a structured marketing agency with divisions, roles, skills, playbooks, creative generators, analytics, forecasts, templates, local projects and a business-school programme map.",
+  "license": "MIT",
+  "name": "claude-marketing-agency-os",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/test.js"
+  },
+  "version": "2.0.0"
+}

@@ -1,0 +1,25 @@
+const assert=require('assert');const A=require('../core.js');let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name);};
+t('catalog size',()=>{assert.equal(A.divisions.length,20);assert.equal(A.roles.length,200);assert.equal(A.skills.length,2400);});
+t('skill structure',()=>{const s=A.skills[0];assert(s.role&&s.workflow.length===6&&s.guardrails.length===3);});
+t('economics',()=>{const e=A.economics({spend:3000,clicks:2400,leads:240,customers:30,revenue:9000,arpa:49,grossMargin:75,retention:92});assert.equal(e.cac,100);assert.equal(e.roas,3);assert(e.ltv>400);});
+t('funnel',()=>{const f=A.funnel({visitors:1000,leads:100,qualified:50,customers:10});assert.equal(f[3].conversionFromStart,0.01);});
+t('budget',()=>{const b=A.budgetAllocation(1000,[{name:'A',weight:75},{name:'B',weight:25}]);assert.equal(b[0].amount,750);});
+t('ab sample',()=>{const n=A.abSampleSize(4,20);assert(n>8000&&n<12000);});
+t('router',()=>{const r=A.routeMission('SEO content email paid search launch',8);assert(r.length===8);});
+t('plan',()=>{const p=A.makePlan({company:'Acme',offer:'app',audience:'coaches',goal:'trials',budget:3000});assert(p.calendar.length===12);assert(p.allocation.reduce((a,c)=>a+c.amount,0)===3000);});
+t('exports',()=>{for(const x of ['claude','chatgpt','gemini','muse','cursor']){const e=A.exportPack(x,{company:'Acme'});assert(e.includes('never publish'));}});
+t('guardrails',()=>{assert(A.exportPack('claude',{}).includes('fake reviews'));});
+
+t('schools map',()=>{assert.equal(A.schoolPrograms.length,17);const m=A.schoolMap('Harvard');assert.equal(m.length,1);assert(m[0].roles.length&&m[0].skills.length&&m[0].source.startsWith('https://'));assert(A.schoolMap('pricing').length>=5);});
+t('playbooks',()=>{assert.equal(Object.keys(A.sectorPlaybooks).length,12);const p=A.getPlaybook('SaaS','Qualified leads',{company:'Acme'});assert(p.steps.length===5&&p.channels.length&&p.metrics.length);});
+t('creative generators',()=>{for(const type of ['hooks','scripts','posts','emails','landing','ads']){const out=A.generateCreative({company:'Acme',offer:'app',audience:'coaches'},type,5);assert(out.length>=1&&out[0].title);}assert.equal(A.generateCreative({},'hooks',30).length,8);});
+t('csv quoted and aliases',()=>{const csv='date,source,cost,impressions,link clicks,leads,qualified leads,orders,purchase value\n2026-01-01,"Search, Brand","1,200",40000,1600,140,70,21,6300';const x=A.importAnalyticsCSV(csv);assert.equal(x.records[0].channel,'Search, Brand');assert.equal(x.totals.spend,1200);assert.equal(x.totals.customers,21);assert.equal(x.byChannel.length,1);});
+t('csv invalid',()=>{const x=A.importAnalyticsCSV('only,header');assert(x.errors.length===1);});
+t('diagnosis',()=>{const d=A.diagnoseFunnel({impressions:100000,clicks:200,visitors:180,leads:2,qualified:0,customers:0,spend:1000,revenue:0});assert(d.findings.some(f=>f.severity==='high'));assert(d.nextExperiments.length>=3);});
+t('forecast',()=>{const f=A.forecastScenarios({monthlyVisitors:10000,conversionRate:1,averageOrderValue:50,cac:50,monthlyRetention:90,grossMargin:75,months:12});assert.equal(f.base.rows.length,12);assert(f.upside.totalRevenue>f.base.totalRevenue);assert(f.conservative.totalRevenue<f.base.totalRevenue);});
+t('calendar exports',()=>{const c=A.calendarExports(A.makePlan({company:'Acme'}),'2026-01-05');assert.equal(c.events.length,48);assert(c.csv.includes('date,title,description'));assert(c.ics.includes('BEGIN:VCALENDAR')&&c.ics.includes('BEGIN:VEVENT'));});
+t('templates',()=>{assert.equal(A.templates.length,48);assert(A.searchTemplates('analytics').length>=4);assert(A.searchTemplates('','SEO').length===4);});
+t('creative scoring',()=>{const good=A.scoreCreative('Independent coaches: see verified proof, compare total cost and book a demo.',{audience:'independent coaches'});const bad=A.scoreCreative('Guaranteed best #1 miracle, only today, free for everyone!');assert(good.overall>bad.overall);assert(bad.flags.length>=5);});
+t('examples projects report',()=>{assert.equal(A.examples.length,3);const p=A.createProject({name:'Acme launch',sector:'SaaS',objective:'Launch',brief:{company:'Acme',offer:'app',audience:'coaches'},budget:3000});const r=A.projectReport(p,{visitors:1000,leads:10,qualified:5,customers:1,spend:500,revenue:300});assert(r.includes('Funnel diagnosis')&&r.includes('No publishing'));});
+t('export school lenses',()=>{const e=A.exportPack('claude',{company:'Acme'});assert(e.includes('Harvard')&&e.includes('Oxford Said')&&e.includes('Do not claim affiliation'));});
+console.log(`${n}/${n} tests passed`);

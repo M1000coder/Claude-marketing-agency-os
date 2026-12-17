@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Marketing Agency OS</title><meta name="description" content="Turn Claude or any AI into a structured marketing agency with divisions, roles, thousands of skills, calculators and campaign planning.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap"><p class="eyebrow">FREE • MIT • HUMAN APPROVAL FIRST</p><h1>Claude Marketing<br>Agency OS</h1>
+<p class="lead">One brief. A full agency: strategy, research, brand, content, social, SEO, ads, email, PR, partnerships, analytics, experimentation and compliance.</p><p class="lead small">V2 adds sector playbooks, creative generators, CSV analytics, funnel diagnosis, forecasts, templates, local client projects, reports and a public-programme map for Harvard, Oxford, Cambridge, MIT, Stanford, Wharton, INSEAD, LBS, Kellogg, HEC, ESSEC, Bocconi, IESE, IMD, Yale, Columbia and Chicago Booth.</p>
+<div class="stats"><span><b id="divisionCount"></b> divisions</span><span><b id="roleCount"></b> roles</span><span><b id="skillCount"></b> skills</span><span><b id="schoolCount"></b> schools mapped</span><span><b id="templateCount"></b> templates</span></div></div></header>
+<main class="wrap">
+<section class="card"><h2>1. Client brief → agency plan</h2><div class="grid">
+<label>Company<input id="company" value="Example Studio"></label><label>Offer<input id="offer" value="a booking app for local coaches"></label>
+<label>Audience<input id="audience" value="independent coaches who lose bookings in messages"></label><label>Goal<input id="goal" value="qualified trials"></label>
+<label>Budget<input id="budget" type="number" value="3000"></label><label>Pain<input id="pain" value="lost bookings in messages"></label><label>Verified proof<input id="proof" value="[insert verified proof]"></label><label>CTA<input id="cta" value="Book a demo"></label></div>
+<button id="planBtn">Build agency plan</button> <button id="exportBtn" class="secondary">Export Claude pack</button>
+<select id="target"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="muse">Muse</option><option value="cursor">Cursor</option></select>
+<pre id="planOut"></pre></section>
+
+<section class="card"><h2>2. Mission router</h2><p>Describe a mission. The router assigns specialist roles and skills.</p>
+<textarea id="mission" rows="3">Launch a B2B product with SEO, LinkedIn content, email lifecycle, paid search experiments and PR</textarea>
+<button id="routeBtn">Assign agency team</button><div id="routeOut" class="cards"></div></section>
+
+<section class="card"><h2>3. Economics calculator</h2><div class="grid">
+<label>Spend<input id="spend" type="number" value="3000"></label><label>Clicks<input id="clicks" type="number" value="2400"></label>
+<label>Leads<input id="leads" type="number" value="240"></label><label>Customers<input id="customers" type="number" value="30"></label>
+<label>Revenue<input id="revenue" type="number" value="9000"></label><label>Monthly revenue / customer<input id="arpa" type="number" value="49"></label>
+<label>Gross margin %<input id="margin" type="number" value="75"></label><label>Monthly retention %<input id="retention" type="number" value="92"></label></div>
+<button id="calcBtn">Calculate</button><div id="calcOut" class="cards"></div></section>
+
+<section class="card"><h2>4. A/B test planner</h2><div class="grid">
+<label>Baseline conversion %<input id="baseline" type="number" step="0.1" value="4"></label>
+<label>Relative lift to detect %<input id="mde" type="number" value="20"></label></div>
+<button id="abBtn">Estimate sample size</button><p id="abOut"></p></section>
+
+<section class="card"><h2>5. Search the skill library</h2><div class="grid">
+<label>Search<input id="search" placeholder="pricing, SEO, launch, retention..."></label>
+<label>Division<select id="divisionFilter"><option value="">All divisions</option></select></label></div>
+<p id="catalogMeta"></p><div id="catalogOut" class="cards"></div></section>
+
+
+<section class="card"><h2>6. Business-school programme map</h2><p>Original synthesis from public programme pages. Concepts are mapped to divisions, roles and skills. No affiliation, degree equivalence or protected course content.</p>
+<div class="grid"><label>Search school / concept<input id="schoolSearch" placeholder="Harvard, pricing, brand, analytics..."></label></div>
+<p id="schoolMeta"></p><div id="schoolOut" class="cards"></div></section>
+
+<section class="card"><h2>7. Sector + objective playbook</h2><div class="grid">
+<label>Sector<select id="sector"></select></label><label>Objective<select id="objective"></select></label></div>
+<button id="playbookBtn">Build playbook</button><pre id="playbookOut"></pre></section>
+
+<section class="card"><h2>8. Creative generator + scoring</h2><div class="grid">
+<label>Type<select id="creativeType"><option value="hooks">Hooks</option><option value="scripts">Video scripts</option><option value="posts">Posts</option><option value="emails">Emails</option><option value="landing">Landing page</option><option value="ads">Ads</option></select></label>
+<label>Variants<input id="creativeCount" type="number" min="1" max="30" value="8"></label></div>
+<button id="creativeBtn">Generate variants</button><div id="creativeOut" class="cards"></div>
+<label>Score this copy<textarea id="scoreText" rows="4">Independent coaches: stop losing bookings in messages. See the workflow, verified proof and total cost before you book a demo.</textarea></label>
+<button id="scoreBtn" class="secondary">Score creative + compliance</button><pre id="scoreOut"></pre></section>
+
+<section class="card"><h2>9. Import analytics CSV + funnel diagnosis</h2>
+<p>Columns recognised: date, channel/source, campaign, spend/cost, impressions, clicks, visitors/sessions, leads, qualified, customers/orders, revenue. Data stays in your browser.</p>
+<input id="csvFile" type="file" accept=".csv,text/csv">
+<textarea id="csvText" rows="7">date,channel,campaign,spend,impressions,clicks,visitors,leads,qualified,customers,revenue
+2026-01-01,Search,Launch,1200,40000,1600,1400,140,70,21,6300
+2026-01-01,Social,Launch,900,90000,900,760,45,12,3,900
+2026-01-01,Email,Welcome,100,0,300,280,56,28,14,4200</textarea>
+<button id="csvBtn">Import + diagnose</button><div id="analyticsOut" class="cards"></div><pre id="diagnosisOut"></pre></section>
+
+<section class="card"><h2>10. Forecast scenarios</h2><div class="grid">
+<label>Monthly visitors<input id="fcVisitors" type="number" value="10000"></label><label>Visitor→customer %<input id="fcConv" type="number" step="0.1" value="1.2"></label>
+<label>Monthly revenue / customer<input id="fcAov" type="number" value="49"></label><label>CAC<input id="fcCac" type="number" value="80"></label>
+<label>Monthly retention %<input id="fcRetention" type="number" value="90"></label><label>Gross margin %<input id="fcMargin" type="number" value="75"></label>
+<label>Monthly traffic growth %<input id="fcGrowth" type="number" step="0.5" value="3"></label><label>Months<input id="fcMonths" type="number" value="12"></label></div>
+<button id="forecastBtn">Forecast conservative / base / upside</button><div id="forecastOut" class="cards"></div>
+<p>Scenario arithmetic, not a promise. Replace assumptions with cohort evidence.</p></section>
+
+<section class="card"><h2>11. Templates + prompts library</h2><div class="grid">
+<label>Search<input id="templateSearch" placeholder="SEO, analytics, compliance..."></label><label>Category<select id="templateCategory"><option value="">All categories</option></select></label></div>
+<p id="templateMeta"></p><div id="templateOut" class="cards"></div></section>
+
+<section class="card"><h2>12. Clients, projects, calendar + reports</h2>
+<p>Projects are stored only in this browser (localStorage). Do not store secrets or customer lists.</p>
+<div class="grid"><label>Project name<input id="projectName" value="Example Studio launch"></label><label>Calendar start<input id="calendarStart" type="date" value="2026-01-05"></label></div>
+<button id="saveProjectBtn">Save current project</button><button id="reportBtn" class="secondary">Download report</button>
+<button id="calendarCsvBtn" class="secondary">Download calendar CSV</button><button id="calendarIcsBtn" class="secondary">Download calendar ICS</button>
+<h3>Complete examples</h3><div id="exampleOut" class="cards"></div>
+<h3>Saved projects</h3><div id="projectOut" class="cards"></div><pre id="projectReportOut"></pre></section>
+
+<section class="card"><h2>Optional free AI</h2><p>Use a local Ollama endpoint or a free OpenAI-compatible provider you control. Keys stay in memory only and are never saved.</p>
+<div class="grid"><label>Endpoint<input id="aiEndpoint" placeholder="http://localhost:11434/v1/chat/completions"></label>
+<label>Model<input id="aiModel" placeholder="llama3.1"></label><label>Key (memory only)<input id="aiKey" type="password"></label></div>
+<button id="aiBtn" class="secondary">Ask AI to critique the plan</button><pre id="aiOut"></pre></section>
+
+<section class="card warn"><h2>Agency guardrails</h2><p>No spam, auto-DM, fake reviews, fake urgency, invented proof or publication/spend without explicit human approval. Check claims, consent, privacy, accessibility and platform policy in every market.</p></section>
+</main><footer class="wrap">Original MIT synthesis inspired by public curricula. Not affiliated with or endorsed by any university or platform.</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>
