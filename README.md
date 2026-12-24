@@ -61,4 +61,4 @@ No spam, auto-DM, fake reviews, fake urgency, invented proof, or publishing/send
 - `docs/COMPLIANCE.md` — trust and approval rules
 - `tests/` — automated tests
 
-MIT licensed. Not affiliated with or endorsed by Anthropic, any university or any marketing platform.
+Not affiliated with or endorsed by Anthropic, any university or any marketing platform.
